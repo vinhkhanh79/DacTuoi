@@ -3,7 +3,7 @@ import Image from "next/image";
 const HIGHLIGHTS = [
   { label: "Size trung", value: "50.000đ / kg" },
   { label: "Size lớn", value: "55.000đ / kg" },
-  { label: "Cam kết", value: "Không tẩy trắng, không bảo quản" },
+  { label: "Cam kết", value: "Không chất bảo quản" },
   { label: "Giao hàng", value: "Tận nơi TP. Hồ Chí Minh" },
 ];
 
@@ -11,7 +11,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[90vh] flex-col justify-between overflow-hidden bg-forest-900 md:min-h-[94vh]"
+      className="relative flex min-h-screen min-h-[100svh] flex-col justify-between overflow-hidden bg-forest-900"
     >
       <div className="absolute inset-0">
         <Image
