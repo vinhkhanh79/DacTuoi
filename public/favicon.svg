@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#243A1B"/>
-  <path d="M32 8C42 20 52 34 50 44C48 54 40 58 32 58C24 58 16 54 14 44C12 34 22 20 32 8Z" fill="#7FA65C"/>
-  <path d="M32 14V52" stroke="#182813" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Đác Tươi">
+  <rect width="64" height="64" rx="16" fill="#1B2B1C"/>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="#C5974E" stroke-opacity="0.35" stroke-width="1.25"/>
+  <text
+    x="32"
+    y="45"
+    text-anchor="middle"
+    font-family="Lora, Georgia, 'Times New Roman', serif"
+    font-size="40"
+    font-weight="600"
+    fill="#FAF7F0"
+  >Đ</text>
+  <circle cx="49" cy="15" r="3.2" fill="#C5974E"/>
 </svg>

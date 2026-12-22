@@ -24,7 +24,7 @@ export default function ArticleSchema({ slug }: { slug: string }) {
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/favicon.svg`,
+        url: `${SITE_URL}/icon-96.png`,
       },
     },
     mainEntityOfPage: {
