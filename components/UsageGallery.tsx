@@ -20,9 +20,9 @@ const DISHES: Dish[] = [
   {
     name: "Hạt đác rim chanh dây",
     note: "Sốt vàng sóng sánh, vị chua thanh mát dễ ăn.",
-    tag: "Gợi ý món",
+    tag: "Công thức",
     image: "/images/gallery/rim-chanh-day.jpg",
-    href: "/hat-dac-tuoi-an-voi-gi",
+    href: "/cach-lam-hat-dac-rim-chanh-day",
   },
   {
     name: "Trái cây dầm hạt đác",
