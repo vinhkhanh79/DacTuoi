@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ArticleHeader from "@/components/content/ArticleHeader";
 import ArticleCTA from "@/components/content/ArticleCTA";
+import RelatedArticles from "@/components/content/RelatedArticles";
+import ArticleSchema from "@/components/content/ArticleSchema";
 import { PRODUCTS } from "@/components/Products";
 
 export const metadata: Metadata = {
@@ -53,7 +55,7 @@ export default function HatDacTuoiGiaBaoNhieuPage() {
                   </div>
                   <div className="p-5">
                     <h3 className="font-display text-lg text-forest-900">{p.name}</h3>
-                    <p className="mt-1 text-sm text-forest-700/80">{p.tagline}</p>
+                    <p className="mt-1 text-sm text-forest-700/80">{p.label}</p>
                     <p className="mt-3 font-display text-xl text-forest-800">{p.price}</p>
                   </div>
                 </div>
@@ -104,7 +106,9 @@ export default function HatDacTuoiGiaBaoNhieuPage() {
         </div>
       </article>
 
+      <RelatedArticles currentSlug="hat-dac-tuoi-gia-bao-nhieu" />
       <ArticleCTA />
+      <ArticleSchema slug="hat-dac-tuoi-gia-bao-nhieu" />
       <Footer />
     </main>
   );

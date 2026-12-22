@@ -69,8 +69,8 @@ export async function POST(req: NextRequest) {
   if (!/^0\d{9}$/.test(phoneDigits)) errors.push("Số điện thoại không hợp lệ.");
   if (!product) errors.push("Sản phẩm phải được chọn.");
   const qtyNumber = Number(quantity);
-  if (!quantity || Number.isNaN(qtyNumber) || qtyNumber <= 0) {
-    errors.push("Số lượng phải lớn hơn 0.");
+  if (!quantity || Number.isNaN(qtyNumber) || qtyNumber <= 0 || qtyNumber > 500) {
+    errors.push("Số lượng phải từ 0.5 đến 500 kg.");
   }
   if (name.length > 120 || phone.length > 30 || address.length > 300 || note.length > 500) {
     errors.push("Nội dung quá dài.");

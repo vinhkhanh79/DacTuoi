@@ -1,24 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 
 const LINKS = [
-  { label: "Trang chủ", href: "/#hero" },
   { label: "Sản phẩm", href: "/#san-pham" },
-  { label: "Về chúng tôi", href: "/#thien-nhien" },
-  { label: "Lợi ích", href: "/#loi-ich" },
+  { label: "Câu chuyện", href: "/#thien-nhien" },
   { label: "Cách dùng", href: "/#cach-dung" },
-  { label: "Câu hỏi", href: "/#cau-hoi-thuong-gap" },
+  { label: "Cẩm nang", href: "/cam-nang" },
+  { label: "Hỏi đáp", href: "/#cau-hoi-thuong-gap" },
   { label: "Liên hệ", href: "/#lien-he" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
+  const isHome = pathname === "/";
+  const solid = scrolled || !isHome;
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -26,27 +30,32 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        scrolled ? "glass shadow-card" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        solid ? "nav-scrolled" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
+      <nav
+        aria-label="Điều hướng chính"
+        className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8"
+      >
         <a
-          href="/#hero"
-          className={`font-display text-2xl tracking-tight ${
-            scrolled ? "text-forest-800" : "text-ivory-50"
+          href="/"
+          className={`font-display text-2xl font-medium tracking-tight transition-colors ${
+            solid ? "text-forest-900" : "text-ivory-50"
           }`}
         >
           Đác Tươi
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className={`font-body text-base transition-colors hover:text-forest-500 ${
-                  scrolled ? "text-forest-700" : "text-ivory-100"
+                className={`font-body text-sm tracking-wide transition-colors ${
+                  solid
+                    ? "text-forest-800 hover:text-wood-500"
+                    : "text-ivory-100/90 hover:text-ivory-50"
                 }`}
               >
                 {link.label}
@@ -56,15 +65,23 @@ export default function Navbar() {
         </ul>
 
         <a
-          href="tel:0378259987"
-          className={`hidden rounded-organic-sm px-4 py-2.5 text-center font-body text-base font-medium leading-tight transition-transform hover:-translate-y-0.5 md:inline-flex md:flex-col md:items-center ${
-            scrolled
-              ? "bg-forest-700 text-ivory-50"
-              : "bg-ivory-50 text-forest-800"
+          href="/#dat-hang"
+          className={`hidden flex-col items-center rounded-organic-sm px-5 py-2 text-center leading-tight transition-colors lg:inline-flex ${
+            solid
+              ? "bg-forest-800 text-ivory-50 hover:bg-forest-900"
+              : "bg-ivory-50 text-forest-900 hover:bg-ivory-200"
           }`}
         >
-          <span>Đặt hàng</span>
-          <span className="text-sm">0378 259 987</span>
+          <span className="font-body text-[11px] font-semibold uppercase tracking-[0.14em]">
+            Đặt hàng
+          </span>
+          <span
+            className={`mt-0.5 font-body text-xs tabular-nums ${
+              solid ? "text-gold-300" : "text-wood-600"
+            }`}
+          >
+            0378 259 987
+          </span>
         </a>
 
         <button
@@ -72,22 +89,17 @@ export default function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Đóng menu" : "Mở menu"}
           aria-expanded={open}
-          className="relative z-50 flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
+          className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
         >
           <span
-            className={`h-0.5 w-6 rounded transition-transform ${
-              open ? "translate-y-2 rotate-45" : ""
-            } ${scrolled || open ? "bg-forest-800" : "bg-ivory-50"}`}
+            className={`h-px w-6 transition-transform ${
+              open ? "translate-y-[3.5px] rotate-45" : ""
+            } ${solid || open ? "bg-forest-900" : "bg-ivory-50"}`}
           />
           <span
-            className={`h-0.5 w-6 rounded transition-opacity ${
-              open ? "opacity-0" : "opacity-100"
-            } ${scrolled ? "bg-forest-800" : "bg-ivory-50"}`}
-          />
-          <span
-            className={`h-0.5 w-6 rounded transition-transform ${
-              open ? "-translate-y-2 -rotate-45" : ""
-            } ${scrolled || open ? "bg-forest-800" : "bg-ivory-50"}`}
+            className={`h-px w-6 transition-transform ${
+              open ? "-translate-y-[3.5px] -rotate-45" : ""
+            } ${solid || open ? "bg-forest-900" : "bg-ivory-50"}`}
           />
         </button>
       </nav>
@@ -95,35 +107,41 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="glass mx-4 mb-4 rounded-organic border border-forest-100 px-6 py-6 md:hidden"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="border-b border-forest-900/15 bg-ivory-50 px-6 py-6 shadow-soft lg:hidden"
           >
-            <ul className="flex flex-col gap-4">
+            <ul className="flex flex-col divide-y divide-forest-900/10">
               {LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="font-body text-base text-forest-800"
+                    className="block py-3.5 font-body text-base text-forest-900"
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="tel:0378259987"
-                  onClick={() => setOpen(false)}
-                  className="mt-2 inline-flex flex-col items-center rounded-organic-sm bg-forest-700 px-5 py-3 text-center font-body text-base font-medium leading-tight text-ivory-50"
-                >
-                  <span>Đặt hàng</span>
-                  <span className="text-sm">0378 259 987</span>
-                </a>
-              </li>
             </ul>
+            <div className="mt-5 flex flex-col gap-3">
+              <a
+                href="/#dat-hang"
+                onClick={() => setOpen(false)}
+                className="rounded-organic-sm bg-forest-800 px-5 py-3 text-center font-body text-xs font-semibold uppercase tracking-[0.14em] text-ivory-50"
+              >
+                Đặt hạt đác tươi
+              </a>
+              <a
+                href="tel:0378259987"
+                onClick={() => setOpen(false)}
+                className="rounded-organic-sm border border-forest-900/20 px-5 py-3 text-center font-body text-sm text-forest-800"
+              >
+                Gọi 0378 259 987
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

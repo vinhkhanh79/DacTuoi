@@ -3,96 +3,107 @@ import ScrollReveal from "./ScrollReveal";
 
 type Dish = {
   name: string;
-  span: string;
-  image?: string;
-  from?: string;
-  to?: string;
+  note: string;
+  tag: string;
+  image: string;
+  href: string;
 };
 
 const DISHES: Dish[] = [
   {
     name: "Hạt đác rim dứa",
-    span: "row-span-2",
+    note: "Chua ngọt dịu, thơm lừng — món được tìm kiếm nhiều nhất.",
+    tag: "Công thức",
     image: "/images/gallery/rim-dua.jpg",
+    href: "/cach-lam-hat-dac-rim-dua",
   },
   {
-    name: "Chè hạt đác",
-    span: "",
+    name: "Hạt đác rim chanh dây",
+    note: "Sốt vàng sóng sánh, vị chua thanh mát dễ ăn.",
+    tag: "Gợi ý món",
+    image: "/images/gallery/rim-chanh-day.jpg",
+    href: "/hat-dac-tuoi-an-voi-gi",
+  },
+  {
+    name: "Trái cây dầm hạt đác",
+    note: "Xoài, mít, thanh long và đá bào mát lạnh.",
+    tag: "Gợi ý món",
+    image: "/images/gallery/trai-cay-hat-dac.jpg",
+    href: "/hat-dac-tuoi-an-voi-gi",
+  },
+  {
+    name: "Chè hạt đác thanh mát",
+    note: "Kết hợp mít tươi, nhãn nhục và nước đường phèn.",
+    tag: "Công thức",
     image: "/images/gallery/che-hat-dac.jpg",
+    href: "/cach-nau-che-hat-dac",
   },
   {
     name: "Hạt đác rim đường phèn",
-    span: "",
+    note: "Ngọt thanh, thoảng hương lá dứa nếp.",
+    tag: "Công thức",
     image: "/images/gallery/cach-lam-hat-dac-rim-duong.webp",
+    href: "/cach-lam-hat-dac-rim-duong-phen",
   },
   {
     name: "Sữa chua hạt đác",
-    span: "",
+    note: "Bữa xế nhẹ bụng, giòn vui miệng mỗi chiều.",
+    tag: "Gợi ý món",
     image: "/images/gallery/sua-chua-hat-dac-6.jpg",
-  },
-  // 2 ô dưới đây tạm quay lại dùng khối màu gradient thay vì ảnh: ảnh cũ
-  // (vn-11134207-...jpg và cach-lam-sua-chua-hat-dac.jpg) không rõ nguồn gốc
-  // thật, một ảnh trong đó README của dự án đã tự cảnh báo là ảnh
-  // thiết kế/thương hiệu của shop khác. Thay bằng ảnh tự chụp khi có.
-  {
-    name: "Hạt đác rim chanh dây",
-    span: "",
-    from: "from-gold-300",
-    to: "to-forest-300",
-  },
-  {
-    name: "Trái cây hạt đác",
-    span: "",
-    from: "from-forest-200",
-    to: "to-gold-400",
+    href: "/hat-dac-tuoi-an-voi-gi",
   },
 ];
 
 export default function UsageGallery() {
   return (
-    <section id="cach-dung" className="bg-forest-50 py-24 md:py-32">
+    <section id="cach-dung" className="border-t border-forest-900/10 bg-ivory-100 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <ScrollReveal className="max-w-lg">
-          <h2 className="font-display text-3xl text-forest-900 md:text-4xl">
-            Gợi ý cách dùng
-          </h2>
-          <p className="mt-4 font-body text-forest-700/90">
-            Hạt đác tươi kết hợp được với rất nhiều món quen thuộc trong bếp Việt. Xem{" "}
-            <a
-              href="/cach-lam-hat-dac-rim-duong-phen"
-              className="font-medium text-forest-700 underline decoration-forest-300 underline-offset-2 hover:text-forest-900"
-            >
-              cách làm hạt đác rim đường phèn
-            </a>{" "}
-            chi tiết từng bước.
-          </p>
+        <ScrollReveal className="flex flex-col justify-between gap-4 border-b border-forest-900/12 pb-8 md:flex-row md:items-end">
+          <div className="max-w-xl">
+            <p className="font-body text-xs font-medium uppercase tracking-[0.2em] text-wood-500">
+              Từ căn bếp Việt
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-normal text-forest-900 md:text-4xl">
+              Gợi ý món ngon với hạt đác tươi
+            </h2>
+          </div>
+          <a
+            href="/cam-nang"
+            className="editorial-link shrink-0 font-body text-sm font-medium text-forest-900"
+          >
+            Xem toàn bộ công thức &amp; cẩm nang →
+          </a>
         </ScrollReveal>
 
-        <div className="mt-12 grid auto-rows-[160px] gap-4 sm:grid-cols-3">
-          {DISHES.map((d, i) => (
-            <ScrollReveal
-              key={d.name}
-              delay={0.05 * i}
-              className={`group relative overflow-hidden rounded-organic-sm ${d.span}`}
-            >
-              {d.image ? (
-                <Image
-                  src={d.image}
-                  alt={d.name}
-                  fill
-                  sizes="(min-width: 640px) 33vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              ) : (
-                <div
-                  className={`h-full w-full bg-gradient-to-br ${d.from} ${d.to} transition-transform duration-500 group-hover:scale-110`}
-                />
-              )}
-              {/* Remaining tiles use a color placeholder until real photos of those dishes are available — see README */}
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-900/60 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-95" />
-              <span className="absolute bottom-3 left-4 font-body text-sm font-medium text-ivory-50">
-                {d.name}
-              </span>
+        <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {DISHES.map((dish, i) => (
+            <ScrollReveal key={dish.name} delay={0.05 * i}>
+              <article className="group flex h-full flex-col">
+                <a href={dish.href} className="block">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-organic bg-ivory-200">
+                    <Image
+                      src={dish.image}
+                      alt={dish.name}
+                      fill
+                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </a>
+                <div className="mt-3.5 flex items-baseline justify-between gap-3">
+                  <h3 className="font-display text-xl font-normal text-forest-900">
+                    <a href={dish.href} className="transition-colors hover:text-wood-500">
+                      {dish.name}
+                    </a>
+                  </h3>
+                  <span className="shrink-0 font-body text-[10px] uppercase tracking-[0.16em] text-wood-500">
+                    {dish.tag}
+                  </span>
+                </div>
+                <p className="mt-1.5 font-body text-sm leading-relaxed text-forest-700">
+                  {dish.note}
+                </p>
+              </article>
             </ScrollReveal>
           ))}
         </div>

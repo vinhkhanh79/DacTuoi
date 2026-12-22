@@ -3,6 +3,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ArticleHeader from "@/components/content/ArticleHeader";
 import ArticleCTA from "@/components/content/ArticleCTA";
+import RelatedArticles from "@/components/content/RelatedArticles";
+import ArticleSchema from "@/components/content/ArticleSchema";
 
 export const metadata: Metadata = {
   title: "Cách Chọn Hạt Đác Tươi Ngon, Không Bị Chua",
@@ -81,7 +83,9 @@ export default function CachChonHatDacTuoiNgonPage() {
         </div>
       </article>
 
+      <RelatedArticles currentSlug="cach-chon-hat-dac-tuoi-ngon" />
       <ArticleCTA />
+      <ArticleSchema slug="cach-chon-hat-dac-tuoi-ngon" />
       <Footer />
     </main>
   );

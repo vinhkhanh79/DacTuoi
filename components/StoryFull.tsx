@@ -1,38 +1,29 @@
-"use client";
-
-import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import ScrollReveal from "./ScrollReveal";
 
 export default function StoryFull() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1, 1.1]);
-
   return (
-    <section ref={ref} className="relative flex min-h-[70vh] items-center overflow-hidden bg-forest-900">
-      <motion.div style={{ scale }} className="absolute inset-0">
-        <Image
-          src="/images/nature/cay-dac-buong-ngang.jpg"
-          alt="Buồng trái đác trong vườn"
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-      </motion.div>
-      <div className="absolute inset-0 bg-forest-900/55" />
+    <section className="relative flex min-h-[58vh] items-center overflow-hidden bg-forest-900 py-24">
+      <Image
+        src="/images/nature/cay-dac-buong-ngang.jpg"
+        alt="Buồng trái đác tự nhiên trong vườn"
+        fill
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      <div className="absolute inset-0 bg-forest-900/65" />
 
-      <motion.p
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="relative z-10 mx-auto max-w-3xl px-6 text-center font-display text-3xl leading-snug text-ivory-50 md:text-5xl"
-      >
-        Đơn giản từ nguyên liệu,
-        <br />
-        trọn vẹn trong từng món ăn.
-      </motion.p>
+      <ScrollReveal className="relative z-10 mx-auto max-w-3xl px-6 text-center">
+        <p className="font-body text-xs uppercase tracking-[0.22em] text-gold-300">
+          Ghi chép mùa đác
+        </p>
+        <blockquote className="mt-5 font-display text-3xl font-normal italic leading-snug text-ivory-50 md:text-4xl lg:text-[2.75rem]">
+          “Đơn giản từ nguyên liệu, trọn vẹn trong từng chén chè mát giữa ngày nắng.”
+        </blockquote>
+        <p className="mt-6 font-body text-xs uppercase tracking-[0.18em] text-ivory-100/70">
+          Đác Tươi — TP. Hồ Chí Minh
+        </p>
+      </ScrollReveal>
     </section>
   );
 }

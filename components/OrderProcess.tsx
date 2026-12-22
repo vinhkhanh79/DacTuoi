@@ -1,34 +1,36 @@
 import ScrollReveal from "./ScrollReveal";
 
 const STEPS = [
-  { n: "01", title: "Chọn sản phẩm", text: "Chọn size trung hoặc size lớn theo nhu cầu." },
-  { n: "02", title: "Điền thông tin", text: "Cho chúng tôi biết nơi gửi hạt đác tươi đến." },
-  { n: "03", title: "Xác nhận đơn hàng", text: "Chúng tôi liên hệ lại để xác nhận trong ngày." },
-  { n: "04", title: "Nhận hạt đác tươi", text: "Giao tận nơi, tươi nguyên khi đến tay bạn." },
+  { n: "01", title: "Chọn kích cỡ", text: "Size trung (50.000đ/kg) hoặc size lớn (55.000đ/kg) tùy món." },
+  { n: "02", title: "Để lại thông tin", text: "Nhập số điện thoại, số lượng và địa chỉ nhận tại TP.HCM." },
+  { n: "03", title: "Xác nhận & báo phí giao", text: "Chúng tôi gọi lại xác nhận đơn và phí ship trước khi gửi." },
+  { n: "04", title: "Nhận hạt tươi tận nơi", text: "Hạt sơ chế mới trong ngày, đóng gói ráo sạch khi giao." },
 ];
 
 export default function OrderProcess() {
   return (
-    <section className="bg-ivory-50 py-24 md:py-32">
+    <section className="paper-surface border-t border-forest-900/10 py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <ScrollReveal className="max-w-lg">
-          <h2 className="font-display text-3xl text-forest-900 md:text-4xl">
-            Quy trình đặt hàng
+        <ScrollReveal className="max-w-xl">
+          <p className="font-body text-xs font-medium uppercase tracking-[0.2em] text-wood-500">
+            Cách đặt hàng
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-normal text-forest-900 md:text-4xl">
+            Bốn bước đơn giản
           </h2>
         </ScrollReveal>
 
-        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-8 border-t border-forest-900/12 pt-8 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
-            <ScrollReveal key={s.n} delay={0.08 * i} className="relative">
-              <span className="font-display text-4xl text-forest-200">{s.n}</span>
-              <h3 className="mt-3 font-display text-lg text-forest-900">{s.title}</h3>
-              <p className="mt-1 font-body text-sm text-forest-700/80">{s.text}</p>
-              {i < STEPS.length - 1 && (
-                <span className="absolute right-[-20px] top-3 hidden h-px w-10 bg-forest-200 lg:block" />
-              )}
+            <ScrollReveal key={s.n} delay={0.06 * i}>
+              <li>
+                <span className="font-display text-2xl italic text-wood-500">{s.n}</span>
+                <h3 className="mt-3 font-display text-lg font-normal text-forest-900">{s.title}</h3>
+                <p className="mt-2 font-body text-sm leading-relaxed text-forest-700">{s.text}</p>
+              </li>
             </ScrollReveal>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

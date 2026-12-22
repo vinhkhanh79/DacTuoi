@@ -3,6 +3,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ArticleHeader from "@/components/content/ArticleHeader";
 import ArticleCTA from "@/components/content/ArticleCTA";
+import RelatedArticles from "@/components/content/RelatedArticles";
+import ArticleSchema from "@/components/content/ArticleSchema";
 
 export const metadata: Metadata = {
   title: "Hạt Đác Tươi Ăn Với Gì Ngon? Gợi Ý Kết Hợp",
@@ -83,7 +85,9 @@ export default function HatDacTuoiAnVoiGiPage() {
         </div>
       </article>
 
+      <RelatedArticles currentSlug="hat-dac-tuoi-an-voi-gi" />
       <ArticleCTA />
+      <ArticleSchema slug="hat-dac-tuoi-an-voi-gi" />
       <Footer />
     </main>
   );

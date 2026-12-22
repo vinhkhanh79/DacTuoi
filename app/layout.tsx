@@ -1,45 +1,82 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-
-const fraunces = { variable: "--font-fraunces" };
-
-const beVietnam = { variable: "--font-be-vietnam" };
+import MobileQuickBar from "@/components/MobileQuickBar";
 
 const SITE_URL = "https://hatdac.shop";
+
+export const viewport: Viewport = {
+  themeColor: "#152115",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Hạt Đác Tươi | Mua hạt đác tươi ngon, giao tận nơi",
+    default: "Hạt Đác Tươi Nguyên Chất | Giao Tận Nơi Tại TP.HCM — Đác Tươi",
     template: "%s | Đác Tươi",
   },
   description:
-    "Hạt đác tươi nguyên chất, giòn dai tự nhiên, không chất bảo quản. Đặt hạt đác tươi ngon hôm nay, giao tận nơi tại TPHCM nhanh chóng.",
+    "Hạt đác tươi nguyên chất, giòn dai tự nhiên, không tẩy trắng, không chất bảo quản. Size trung 50.000đ/kg, size lớn 55.000đ/kg. Giao tận nơi tại TP.HCM.",
   keywords: [
     "hạt đác tươi",
-    "hạt đác",
-    "hạt đác tươi ngon",
-    "mua hạt đác tươi",
+    "mua hạt đác tươi tphcm",
     "hạt đác tươi giá bao nhiêu",
-    "hạt đác rim",
+    "hạt đác rim dứa",
+    "hạt đác rim đường phèn",
+    "chè hạt đác",
+    "sỉ hạt đác tươi",
+    "đác tươi nguyên chất",
   ],
+  authors: [{ name: "Đác Tươi", url: SITE_URL }],
+  creator: "Đác Tươi",
+  publisher: "Đác Tươi",
+  formatDetection: {
+    telephone: true,
+    address: true,
+    email: false,
+  },
   openGraph: {
-    title: "Hạt Đác Tươi | Tinh túy từ thiên nhiên",
+    title: "Hạt Đác Tươi Nguyên Chất | Đác Tươi",
     description:
-      "Hạt đác tươi nguyên chất, giòn dai tự nhiên, không chất bảo quản. Đặt hàng ngay hôm nay.",
+      "Hạt đác tươi giòn dai tự nhiên, sơ chế trong ngày, không tẩy trắng. Giá 50.000đ–55.000đ/kg, giao tận nơi tại TP.HCM.",
     url: SITE_URL,
     siteName: "Đác Tươi",
     locale: "vi_VN",
     type: "website",
-    images: [{ url: "/images/og-cover.jpg", width: 1200, height: 630, alt: "Hạt đác tươi" }],
+    images: [
+      {
+        url: "/images/og-cover.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Hạt đác tươi nguyên chất từ Đác Tươi",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hạt Đác Tươi | Tinh túy từ thiên nhiên",
-    description: "Hạt đác tươi nguyên chất, giòn dai tự nhiên, không chất bảo quản.",
+    title: "Hạt Đác Tươi Nguyên Chất | Đác Tươi",
+    description:
+      "Hạt đác tươi giòn dai tự nhiên, sơ chế trong ngày, giao tận nơi tại TP.HCM.",
     images: ["/images/og-cover.jpg"],
   },
-  alternates: { canonical: SITE_URL },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  alternates: {
+    canonical: SITE_URL,
+    languages: {
+      "vi-VN": SITE_URL,
+    },
+  },
   icons: {
     icon: "/favicon.svg",
   },
@@ -50,14 +87,19 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
       name: "Đác Tươi",
+      alternateName: "Hạt Đác Tươi",
       url: SITE_URL,
       inLanguage: "vi-VN",
+      publisher: { "@id": `${SITE_URL}/#business` },
     },
     {
       "@type": "LocalBusiness",
+      "@id": `${SITE_URL}/#business`,
       name: "Đác Tươi",
-      description: "Cửa hàng chuyên cung cấp hạt đác tươi nguyên chất.",
+      description:
+        "Cửa hàng chuyên cung cấp hạt đác tươi nguyên chất, sơ chế trong ngày, không chất bảo quản tại TP. Hồ Chí Minh.",
       image: `${SITE_URL}/images/og-cover.jpg`,
       telephone: "+84378259987",
       priceRange: "50.000₫–55.000₫ / kg",
@@ -65,28 +107,41 @@ const jsonLd = {
         "@type": "City",
         name: "Thành phố Hồ Chí Minh",
       },
+      sameAs: ["https://t.me/dactuoi", "https://zalo.me/0378259987"],
       address: {
         "@type": "PostalAddress",
-        // Từ 1/7/2025, TP.HCM đã bỏ cấp Quận/Huyện — Phường Tân Chánh Hiệp và
-        // Trung Mỹ Tây (Quận 12 cũ) đã sáp nhập thành phường Trung Mỹ Tây,
-        // trực thuộc thẳng TP. Hồ Chí Minh. Địa chỉ dưới đây phản ánh đơn vị
-        // hành chính hiện hành; vui lòng đối chiếu lại với hồ sơ Google
-        // Business Profile thật trước khi public.
         streetAddress: "Công viên phần mềm Quang Trung (QTSC)",
         addressLocality: "Phường Trung Mỹ Tây",
         addressRegion: "Thành phố Hồ Chí Minh",
         addressCountry: "VN",
       },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "07:00",
+        closes: "20:00",
+      },
       url: SITE_URL,
     },
     {
       "@type": "Product",
-      name: "Hạt đác tươi",
-      description: "Hạt đác tươi nguyên chất, giòn dai tự nhiên, không chất bảo quản.",
+      "@id": `${SITE_URL}/#product`,
+      name: "Hạt đác tươi nguyên chất",
+      description:
+        "Hạt đác tươi nguyên chất, giòn dai tự nhiên, không tẩy trắng, không chất bảo quản, thích hợp rim dứa, rim đường phèn, nấu chè và trộn sữa chua.",
       brand: {
         "@type": "Brand",
         name: "Đác Tươi",
       },
+      category: "Thực phẩm & Đồ uống > Nông sản tươi",
       image: [
         `${SITE_URL}/images/product/macro-hat-dac.jpg`,
         `${SITE_URL}/images/product/hat-dac-tren-tay.jpg`,
@@ -98,16 +153,68 @@ const jsonLd = {
           name: "Hạt đác tươi — size trung",
           priceCurrency: "VND",
           price: "50000",
+          unitCode: "KGM",
           availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+          seller: { "@id": `${SITE_URL}/#business` },
           url: `${SITE_URL}/#san-pham`,
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "VN",
+              addressRegion: "Thành phố Hồ Chí Minh",
+            },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: {
+                "@type": "QuantitativeValue",
+                minValue: 0,
+                maxValue: 1,
+                unitCode: "DAY",
+              },
+              transitTime: {
+                "@type": "QuantitativeValue",
+                minValue: 1,
+                maxValue: 2,
+                unitCode: "DAY",
+              },
+            },
+          },
         },
         {
           "@type": "Offer",
           name: "Hạt đác tươi — size lớn",
           priceCurrency: "VND",
           price: "55000",
+          unitCode: "KGM",
           availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+          seller: { "@id": `${SITE_URL}/#business` },
           url: `${SITE_URL}/#san-pham`,
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "VN",
+              addressRegion: "Thành phố Hồ Chí Minh",
+            },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: {
+                "@type": "QuantitativeValue",
+                minValue: 0,
+                maxValue: 1,
+                unitCode: "DAY",
+              },
+              transitTime: {
+                "@type": "QuantitativeValue",
+                minValue: 1,
+                maxValue: 2,
+                unitCode: "DAY",
+              },
+            },
+          },
         },
       ],
     },
@@ -116,9 +223,18 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={`${fraunces.variable} ${beVietnam.variable}`}>
-      <body className="font-body">
+    <html lang="vi">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="font-body pb-16 md:pb-0">
         {children}
+        <MobileQuickBar />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

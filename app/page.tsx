@@ -5,6 +5,7 @@ import Products from "@/components/Products";
 import WhyChoose from "@/components/WhyChoose";
 import UsageGallery from "@/components/UsageGallery";
 import StoryFull from "@/components/StoryFull";
+import JournalPreview from "@/components/JournalPreview";
 import OrderProcess from "@/components/OrderProcess";
 import DeliveryPolicy from "@/components/DeliveryPolicy";
 import FAQ from "@/components/FAQ";
@@ -36,6 +37,7 @@ export default function Home() {
       <WhyChoose />
       <UsageGallery />
       <StoryFull />
+      <JournalPreview />
       <OrderProcess />
       <DeliveryPolicy />
       <FAQ />

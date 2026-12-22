@@ -1,72 +1,80 @@
 import Image from "next/image";
-import Blob from "./decor/Blob";
 import ScrollReveal from "./ScrollReveal";
 
-const FEATURES = [
+const PILLARS = [
   {
-    icon: "🌱",
-    title: "Tự nhiên",
-    text: "Nguyên liệu thu hoạch từ cây đác trong tự nhiên.",
+    num: "01",
+    title: "Thu hoạch tự nhiên",
+    text: "Trái đác hái từ buồng rừng già vừa tầm, hạt chắc, không bị quá non hay sượng cứng.",
   },
   {
-    icon: "💧",
-    title: "Tươi ngon",
-    text: "Sơ chế và bảo quản đúng cách ngay trong ngày.",
+    num: "02",
+    title: "Sơ chế mộc trong ngày",
+    text: "Rửa sạch nhớt kỹ bằng nước sạch, không dùng phèn chua hay chất tẩy trắng làm mất mùi thơm tự nhiên.",
   },
   {
-    icon: "🥥",
-    title: "Thanh mát",
-    text: "Giòn dai, vị thanh tự nhiên, không gắt.",
+    num: "03",
+    title: "Đóng gói giữ tươi",
+    text: "Chắt nước vừa đủ, đóng túi kín gọn gàng để khi giao tới nơi hạt vẫn giòn và ráo sạch.",
   },
 ];
 
 export default function StoryFromNature() {
   return (
-    <section id="thien-nhien" className="relative overflow-hidden bg-ivory-50 py-24 md:py-32">
-      <div className="mx-auto grid max-w-6xl gap-16 px-5 md:grid-cols-2 md:items-center md:px-8">
-        <ScrollReveal className="relative order-2 md:order-1">
-          <Blob className="absolute -left-10 -top-10 h-72 w-72 opacity-70" color="#E3EBD8" />
-          <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-organic shadow-card">
-            <Image
-              src="/images/nature/cay-dac-buong-doc.jpg"
-              alt="Cây đác với buồng trái trong tự nhiên"
-              fill
-              sizes="(min-width: 768px) 384px, 90vw"
-              className="object-cover"
-            />
-            <span className="absolute bottom-4 left-4 rounded-full bg-ivory-50/85 px-3 py-1 font-body text-xs text-forest-700">
-              Cây đác trong tự nhiên
-            </span>
-          </div>
+    <section id="thien-nhien" className="paper-surface py-20 md:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-12 md:items-start md:gap-14 md:px-8">
+        <ScrollReveal className="md:col-span-5">
+          <figure>
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-organic bg-ivory-200">
+              <Image
+                src="/images/nature/cay-dac-buong-doc.jpg"
+                alt="Buồng trái đác mọc tự nhiên trên thân cây"
+                fill
+                sizes="(min-width: 768px) 420px, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 flex items-center justify-between font-body text-xs text-forest-600">
+              <span>Buồng đác thu hoạch tự nhiên</span>
+              <span className="tabular-nums text-forest-400">Ảnh tư liệu</span>
+            </figcaption>
+          </figure>
         </ScrollReveal>
 
-        <div className="order-1 md:order-2">
+        <div className="md:col-span-7 md:pt-4">
           <ScrollReveal>
-            <h2 className="font-display text-3xl text-forest-900 md:text-4xl">
-              Từ thiên nhiên đến bàn ăn
+            <p className="font-body text-xs font-medium uppercase tracking-[0.2em] text-wood-500">
+              Nguồn gốc &amp; cách làm
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-normal leading-tight text-forest-900 md:text-4xl">
+              Từ buồng đác tự nhiên đến chén chè trong bếp nhà bạn
             </h2>
-            <p className="mt-5 max-w-md font-body text-forest-700/90">
-              Hạt đác được thu hoạch từ tự nhiên, sơ chế cẩn thận để giữ được độ tươi,
-              giòn và vị thanh đặc trưng — không qua tẩy trắng, không chất bảo quản.{" "}
-              <a
-                href="/hat-dac-tuoi-la-gi"
-                className="font-medium text-forest-800 underline decoration-forest-300 underline-offset-2 hover:text-forest-900"
-              >
+            <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-forest-700">
+              Hạt đác ngon nhất là khi giữ được màu trắng đục dịu mắt, cắn vào giòn sần sật nhưng
+              không dai ngoách. Chúng tôi làm số lượng vừa đủ theo ngày đặt để hạt đến tay khách
+              luôn mới, không tồn kho lạnh lâu ngày.{" "}
+              <a href="/hat-dac-tuoi-la-gi" className="editorial-link font-medium text-forest-900">
                 Tìm hiểu hạt đác tươi là gì
               </a>
               .
             </p>
           </ScrollReveal>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {FEATURES.map((f, i) => (
-              <ScrollReveal key={f.title} delay={0.1 * (i + 1)}>
-                <div className="text-3xl">{f.icon}</div>
-                <h3 className="mt-3 font-display text-lg text-forest-900">{f.title}</h3>
-                <p className="mt-1 font-body text-sm text-forest-700/80">{f.text}</p>
+          <dl className="mt-10 divide-y divide-forest-900/12 border-t border-b border-forest-900/12">
+            {PILLARS.map((item, i) => (
+              <ScrollReveal key={item.num} delay={0.07 * i}>
+                <div className="grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-4">
+                  <dt className="flex items-baseline gap-3 sm:col-span-5">
+                    <span className="font-display text-sm italic text-wood-500">{item.num}</span>
+                    <span className="font-display text-lg text-forest-900">{item.title}</span>
+                  </dt>
+                  <dd className="font-body text-sm leading-relaxed text-forest-700 sm:col-span-7">
+                    {item.text}
+                  </dd>
+                </div>
               </ScrollReveal>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>

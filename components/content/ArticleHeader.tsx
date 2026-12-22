@@ -5,20 +5,52 @@ type ArticleHeaderProps = {
   title: string;
   intro: string;
   breadcrumb: Crumb[];
+  readTime?: string;
+  updatedAt?: string;
 };
 
-export default function ArticleHeader({ kicker, title, intro, breadcrumb }: ArticleHeaderProps) {
+export default function ArticleHeader({
+  kicker,
+  title,
+  intro,
+  breadcrumb,
+  readTime,
+  updatedAt,
+}: ArticleHeaderProps) {
+  const hasHub = breadcrumb.some((c) => c.href === "/cam-nang");
+  const trail = hasHub
+    ? breadcrumb
+    : [{ name: "Cẩm nang", href: "/cam-nang" }, ...breadcrumb];
+
   return (
-    <header className="bg-forest-50 pb-16 pt-28 md:pb-20 md:pt-36">
+    <header className="border-b border-forest-900/12 bg-ivory-100 pb-12 pt-28 md:pb-16 md:pt-36">
       <div className="mx-auto max-w-3xl px-5 md:px-8">
-        <Breadcrumbs items={breadcrumb} />
-        <p className="mt-6 font-body text-sm font-semibold uppercase tracking-wide text-forest-500">
-          {kicker}
-        </p>
-        <h1 className="mt-3 font-display text-4xl leading-tight text-forest-900 md:text-5xl">
+        <Breadcrumbs items={trail} />
+        <div className="mt-7 flex flex-wrap items-center gap-3 font-body text-[11px] font-medium uppercase tracking-[0.18em] text-wood-500">
+          <span>{kicker}</span>
+          {readTime && (
+            <>
+              <span aria-hidden="true" className="text-forest-300">
+                ·
+              </span>
+              <span className="text-forest-600">{readTime}</span>
+            </>
+          )}
+          {updatedAt && (
+            <>
+              <span aria-hidden="true" className="text-forest-300">
+                ·
+              </span>
+              <span className="text-forest-600">Cập nhật {updatedAt}</span>
+            </>
+          )}
+        </div>
+        <h1 className="mt-4 font-display text-3xl font-normal leading-[1.18] text-forest-900 text-balance sm:text-4xl md:text-[2.75rem]">
           {title}
         </h1>
-        <p className="mt-5 font-body text-lg leading-relaxed text-forest-700/90">{intro}</p>
+        <p className="mt-5 font-body text-base leading-relaxed text-forest-700 md:text-lg">
+          {intro}
+        </p>
       </div>
     </header>
   );

@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ArticleHeader from "@/components/content/ArticleHeader";
 import ArticleCTA from "@/components/content/ArticleCTA";
+import RelatedArticles from "@/components/content/RelatedArticles";
+import ArticleSchema from "@/components/content/ArticleSchema";
 
 export const metadata: Metadata = {
   title: "Cách Làm Hạt Đác Rim Đường Phèn Tại Nhà",
@@ -140,7 +142,9 @@ export default function CachLamHatDacRimDuongPhenPage() {
         </div>
       </article>
 
+      <RelatedArticles currentSlug="cach-lam-hat-dac-rim-duong-phen" />
       <ArticleCTA />
+      <ArticleSchema slug="cach-lam-hat-dac-rim-duong-phen" />
       <Footer />
       <script
         type="application/ld+json"

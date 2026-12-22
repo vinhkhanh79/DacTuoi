@@ -3,6 +3,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ArticleHeader from "@/components/content/ArticleHeader";
 import ArticleCTA from "@/components/content/ArticleCTA";
+import RelatedArticles from "@/components/content/RelatedArticles";
+import ArticleSchema from "@/components/content/ArticleSchema";
 import { POLICIES } from "@/components/DeliveryPolicy";
 
 export const metadata: Metadata = {
@@ -93,7 +95,9 @@ export default function HatDacTuoiTphcmPage() {
         </div>
       </article>
 
+      <RelatedArticles currentSlug="hat-dac-tuoi-tphcm" />
       <ArticleCTA />
+      <ArticleSchema slug="hat-dac-tuoi-tphcm" />
       <Footer />
     </main>
   );

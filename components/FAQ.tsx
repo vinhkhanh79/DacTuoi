@@ -3,30 +3,39 @@ import { FAQ_ITEMS } from "@/lib/faq";
 
 export default function FAQ() {
   return (
-    <section id="cau-hoi-thuong-gap" className="bg-ivory-50 py-24 md:py-32">
-      <div className="mx-auto max-w-3xl px-5 md:px-8">
-        <ScrollReveal className="text-center">
-          <h2 className="font-display text-3xl text-forest-900 md:text-4xl">
+    <section
+      id="cau-hoi-thuong-gap"
+      className="paper-surface border-t border-forest-900/10 py-20 md:py-24"
+    >
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-12 md:gap-14 md:px-8">
+        <ScrollReveal className="md:col-span-4">
+          <p className="font-body text-xs font-medium uppercase tracking-[0.2em] text-wood-500">
+            Hỏi đáp nhanh
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-normal text-forest-900 md:text-4xl">
             Câu hỏi thường gặp
           </h2>
-          <p className="mt-4 font-body text-forest-700/90">
-            Một số thắc mắc khách hàng hay hỏi về hạt đác tươi trước khi đặt hàng.
+          <p className="mt-4 font-body text-sm leading-relaxed text-forest-700">
+            Những điều khách hàng hay thắc mắc trước khi đặt hạt đác tươi lần đầu.
           </p>
         </ScrollReveal>
 
-        <div className="mt-10 space-y-4">
+        <div className="divide-y divide-forest-900/12 border-t border-b border-forest-900/12 md:col-span-8">
           {FAQ_ITEMS.map((item, i) => (
-            <ScrollReveal key={item.question} delay={0.05 * i}>
-              <details className="group rounded-organic-sm border border-forest-100 bg-white/70 p-5 open:border-forest-300">
-                <summary className="cursor-pointer list-none font-display text-lg text-forest-900 marker:content-none">
-                  <span className="flex items-center justify-between gap-4">
-                    {item.question}
-                    <span className="shrink-0 text-forest-400 transition-transform group-open:rotate-45">
+            <ScrollReveal key={item.question} delay={0.04 * i}>
+              <details className="group py-5">
+                <summary className="cursor-pointer list-none font-display text-lg font-normal text-forest-900 marker:content-none">
+                  <span className="flex items-start justify-between gap-6">
+                    <span>{item.question}</span>
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 font-body text-xl leading-none text-wood-500 transition-transform duration-200 group-open:rotate-45"
+                    >
                       +
                     </span>
                   </span>
                 </summary>
-                <p className="mt-3 font-body text-sm leading-relaxed text-forest-700/85">
+                <p className="mt-3 pr-8 font-body text-sm leading-relaxed text-forest-700">
                   {item.answer}
                 </p>
               </details>
