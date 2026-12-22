@@ -21,7 +21,7 @@ export type ArticleMeta = {
   tags: string[];
 };
 
-export const SITE_URL = "https://hatdac.shop";
+export const SITE_URL = "https://dactuoi.shop";
 
 export const ARTICLES: ArticleMeta[] = [
   {

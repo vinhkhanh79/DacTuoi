@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: "https://hatdac.shop/sitemap.xml",
+    sitemap: "https://dactuoi.shop/sitemap.xml",
   };
 }

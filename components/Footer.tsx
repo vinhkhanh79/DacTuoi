@@ -86,7 +86,7 @@ export default function Footer() {
 
       <div className="mx-auto mt-12 max-w-6xl border-t border-ivory-50/10 px-5 pt-6 md:px-8">
         <div className="flex flex-col gap-3 font-body text-xs text-ivory-100/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Đác Tươi (hatdac.shop). Đã đăng ký bản quyền.</p>
+          <p>© {new Date().getFullYear()} Đác Tươi (dactuoi.shop). Đã đăng ký bản quyền.</p>
           <a href="/sitemap.xml" className="hover:text-ivory-50">
             Sitemap
           </a>

@@ -1,4 +1,4 @@
-const SITE_URL = "https://hatdac.shop";
+const SITE_URL = "https://dactuoi.shop";
 
 export type Crumb = {
   name: string;

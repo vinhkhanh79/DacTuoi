@@ -51,7 +51,7 @@ Các chỗ đang là **placeholder**, cần bạn cập nhật trước khi publ
 | Giá & tên sản phẩm | `components/Products.tsx` (mảng `PRODUCTS`) | Đang để "size trung" 50.000đ/kg, "size lớn" 55.000đ/kg theo thông tin bạn cung cấp — sửa nếu cách phân loại sản phẩm khác |
 | Video nền Hero | `components/Hero.tsx` | Đã chừa sẵn khối `<motion.video>` được comment — bỏ comment và trỏ tới `/public/video/hero.mp4` khi có video |
 | Số điện thoại, địa chỉ, Facebook, Telegram liên hệ khách hàng | `components/ContactCTA.tsx`, `app/layout.tsx` (JSON-LD) | Số điện thoại/địa chỉ đã điền theo thông tin bạn cung cấp; Facebook & Telegram liên hệ khách hàng vẫn là placeholder — **lưu ý:** đây nên là kênh Telegram công khai để khách chat, khác với bot nội bộ dùng để nhận thông báo đơn hàng |
-| Domain | `app/layout.tsx` (`SITE_URL`), `app/sitemap.ts`, `app/robots.ts` | Đang set sẵn `hatdac.shop` |
+| Domain | `app/layout.tsx` (`SITE_URL`), `app/sitemap.ts`, `app/robots.ts` | Đang set sẵn `dactuoi.shop` |
 
 ### Ảnh đã chèn vào web
 
@@ -85,7 +85,7 @@ Các ảnh bạn gửi đã được tối ưu và đưa vào `public/images/`, 
    - `TELEGRAM_BOT_TOKEN`
    - `TELEGRAM_CHAT_ID`
    (thêm cho cả môi trường Production và Preview)
-5. Deploy. Sau khi xong, vào **Custom domains** để gắn domain `hatdac.shop`.
+5. Deploy. Sau khi xong, vào **Custom domains** để gắn domain `dactuoi.shop`.
 
 ### Cách 2 — Qua CLI (wrangler)
 
@@ -120,4 +120,4 @@ production không truyền qua CLI).
 - [ ] Bổ sung ảnh/video thật (sản phẩm, cây đác, món ăn).
 - [ ] Xác nhận lại cách chia loại/giá sản phẩm (size trung/lớn theo kg, hay theo gói 500g/1kg như ý tưởng ban đầu).
 - [ ] Điền link Facebook và kênh Telegram liên hệ khách hàng thật.
-- [ ] Gắn domain `hatdac.shop` trong Cloudflare Pages.
+- [ ] Gắn domain `dactuoi.shop` trong Cloudflare Pages.

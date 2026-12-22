@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import MobileQuickBar from "@/components/MobileQuickBar";
 
-const SITE_URL = "https://hatdac.shop";
+const SITE_URL = "https://dactuoi.shop";
 
 export const viewport: Viewport = {
   themeColor: "#152115",
